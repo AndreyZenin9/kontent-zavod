@@ -33,10 +33,16 @@ h2{font-weight:900;letter-spacing:-.045em;line-height:1.05}
 .tube,.tube iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .play{position:absolute;inset:0;z-index:1;width:100%;height:100%;border:0;padding:0;background:#222;color:#fff;cursor:pointer;transition:opacity .5s}
 .play video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.play .disc{position:absolute;left:50%;top:50%;width:12.85cqw;height:12.85cqw;transform:translate(-50%,-50%);transition:transform .15s,opacity .3s}
-.play:hover .disc{transform:translate(-50%,-50%) scale(1.06)}
-.play .quiet{position:absolute;right:3.4cqw;bottom:3.4cqw;width:max(20px,4.9cqw);aspect-ratio:42/35;filter:drop-shadow(0 1px 3px rgba(0,0,0,.6));transition:opacity .3s}
-.video.on .disc,.video.on .quiet{opacity:0}
+.unmute{position:absolute;left:50%;top:50%;display:flex;align-items:center;gap:.7em;padding:.72em 1.35em .72em 1em;border-radius:99em;background:#eb0000;color:#fff;font:800 clamp(15.5px,2.9cqw,25px)/1.16 Figtree,Inter,system-ui,sans-serif;letter-spacing:-.01em;text-align:left;white-space:nowrap;transform:translate(-50%,-50%);box-shadow:0 .5em 1.6em rgba(0,0,0,.35);animation:beat 2s ease-in-out infinite;transition:opacity .3s}
+.unmute:before,.unmute:after{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:#eb0000;animation:ring 2s ease-out infinite}
+.unmute:after{animation-delay:.55s}
+.unmute svg{width:2em;height:1.7em;flex:none}
+.unmute small{display:block;font-size:.8em;font-weight:600}
+.play:hover .unmute{background:#cc0000}
+@keyframes beat{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-50%) scale(1.045)}}
+@keyframes ring{0%{transform:scale(1);opacity:.5}75%,100%{transform:scale(1.22,1.62);opacity:0}}
+.video.on .unmute{opacity:0;animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){.unmute,.unmute:before,.unmute:after{animation:none}}
 .video.live .play{opacity:0;pointer-events:none}
 .soon{position:absolute;z-index:2;inset:0 0 auto;padding:10px 14px;background:rgba(0,0,0,.88);color:#fff;font-size:15px;line-height:1.35;text-align:left}
 .soon a{color:#fff}
@@ -87,10 +93,9 @@ form .err,form .small{grid-column:1/-1}
 <h2 class="how">Вот как это работает.</h2>
 <div class="video" id="video">
 <div class="tube" id="tube" inert><div id="yt"></div></div>
-<button class="play" id="play" type="button" aria-label="Смотреть видео">
+<button class="play" id="play" type="button">
 <video id="loop" src="assets/loop.mp4" poster="assets/loop.jpg" autoplay muted loop playsinline preload="auto" tabindex="-1" aria-hidden="true"></video>
-<svg class="disc" viewBox="0 0 110 110" aria-hidden="true"><circle cx="55" cy="55" r="55" fill="#fff"/><path d="M42 39v32c0 3.500 3 5 6 3.200L73.500 58c2.600-1.600 2.600-4.400 0-6L48 35.800C45 34 42 35.500 42 39z" fill="#050505"/></svg>
-<svg class="quiet" viewBox="0 0 42 35" fill="none" stroke="currentColor" stroke-width="3.400" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12v11h6l10 8.500V3.500L9 12zM28 12.500l10 10m0-10l-10 10"/></svg>
+<span class="unmute"><svg viewBox="0 0 42 35" fill="none" stroke="currentColor" stroke-width="3.600" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12v11h6l10 8.500V3.500L9 12z" fill="currentColor"/><path d="M28 12.500l10 10m0-10l-10 10"/></svg><span>Включить звук<small>и начать сначала</small></span></span>
 </button>
 <p class="soon" id="soon" role="status" hidden></p>
 </div>
