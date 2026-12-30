@@ -53,16 +53,22 @@ button.go:disabled{opacity:.65;cursor:wait}
 [hidden]{display:none!important}
 @media(min-width:700px){main{padding-top:44px;padding-bottom:72px}}
 @media(min-width:960px){
-main{max-width:1360px;min-height:100vh;padding:32px clamp(32px,4vw,64px);display:grid;align-items:center}
-.w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.16fr);grid-template-rows:auto auto;column-gap:clamp(36px,4.5vw,72px)}
-.a{grid-area:1/1}.c{grid-area:2/1}.b{grid-area:1/2/3/3;align-self:center}
-.lead{font-size:clamp(19px,1.65vw,23px);line-height:1.35;letter-spacing:-.015em;margin-top:18px}
-.how{font-size:clamp(24px,2.1vw,30px);margin:0 0 16px}
-.video{border-radius:18px;box-shadow:0 18px 50px rgba(0,0,0,.16)}
-.play{width:14.9cqi;height:14.9cqi}
-.build{font-size:clamp(27px,2.45vw,35px);line-height:1.1;margin-top:clamp(24px,4vh,40px)}
-.offer{font-size:clamp(17px,1.4vw,20px);line-height:1.4;letter-spacing:-.01em;margin:10px 0 18px}
-.go{font-size:21px}
+main{max-width:1240px;padding:clamp(28px,5vh,60px) 40px 88px;text-align:center}
+h1{font-size:5.7cqi;line-height:1.05;margin:0}
+h1 span{display:inline}
+.lead{font-size:clamp(21px,1.75vw,25px);line-height:1.36;letter-spacing:-.018em;max-width:800px;margin:16px auto 0;text-wrap:balance}
+.how{font-size:30px;margin:clamp(20px,3.4vh,36px) 0 16px}
+.video{width:clamp(620px,calc((100vh - 350px)*1.817),960px);margin:0 auto;border-radius:20px;box-shadow:0 20px 60px rgba(0,0,0,.18)}
+.play{width:15%;height:auto;aspect-ratio:1}
+.build{font-size:52px;margin-top:72px}
+.offer{font-size:23px;line-height:1.4;letter-spacing:-.015em;max-width:680px;margin:16px auto 28px;text-wrap:balance}
+form{display:grid;grid-template-columns:1fr auto;gap:0 12px;max-width:800px;margin:0 auto}
+form input[type=email]{height:68px;font-size:20px}
+.go{min-height:68px;margin:0;padding:10px 34px;font-size:22px}
+a.go{max-width:480px;margin:0 auto}
+form .err,form .small{grid-column:1/-1}
+.small{font-size:14px}
+.done{max-width:680px;margin:0 auto}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
