@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Скопируйте мой ИИ-контент-завод</title>
-<meta name="description" content="Мои инструменты, промпты, шаблоны и инструкции по настройке — в бесплатном 5-дневном курсе на почту.">
+<meta name="description" content="Бесплатный план сборки: 18 инструментов, 8 шагов запуска и шаблон первого навыка для ИИ.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Скопируйте мой ИИ-контент-завод">
-<meta property="og:description" content="Мои инструменты, промпты, шаблоны и инструкции по настройке — в бесплатном 5-дневном курсе на почту.">
+<meta property="og:description" content="Бесплатный план сборки: 18 инструментов, 8 шагов запуска и шаблон первого навыка для ИИ.">
 <meta property="og:url" content="https://andreyzenin9.github.io/kontent-zavod/">
 <meta property="og:image" content="https://andreyzenin9.github.io/kontent-zavod/assets/poster.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -21,7 +21,7 @@
 html{-webkit-text-size-adjust:100%}
 body{background:#fdfcfb;color:#050505;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
 main{max-width:624px;margin:0 auto;padding:22px 12px 40px}
-.w{container-type:inline-size}
+.w>section{container-type:inline-size;min-width:0}
 h1{font-weight:900;letter-spacing:-.055em;line-height:1.02;font-size:11.1cqi;margin-left:-.03em}
 h1 span{display:block;white-space:nowrap}
 h1 .r,b{color:#e81405}
@@ -40,8 +40,8 @@ h2{font-weight:900;letter-spacing:-.045em;line-height:1.05}
 .offer{font-size:5.3cqi;line-height:1.16;letter-spacing:-.025em;margin:3.2cqi 0 4.6cqi;text-wrap:pretty}
 input[type=email]{display:block;width:100%;height:62px;padding:0 17px;border:1.5px solid #8b8d91;border-radius:10px;background:#fff;color:#050505;font:400 19px Inter,system-ui,sans-serif}
 input[type=email]::placeholder{color:#63656a;opacity:1}
-button.go{display:block;width:100%;min-height:62px;margin-top:12px;padding:10px 12px;border:0;border-radius:10px;background:#e81a08;color:#fff;font:800 clamp(18px,5.6cqi,25px)/1.15 Inter,system-ui,sans-serif;letter-spacing:-.03em;cursor:pointer}
-button.go:hover{background:#cf1505}
+.go{display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;width:100%;min-height:62px;margin-top:12px;padding:10px 12px;border:0;border-radius:10px;background:#e81a08;color:#fff;font:800 clamp(18px,5.6cqi,25px)/1.15 Inter,system-ui,sans-serif;letter-spacing:-.03em;cursor:pointer}
+.go:hover{background:#cf1505}
 button.go:disabled{opacity:.65;cursor:wait}
 :focus-visible{outline:3px solid #1a6dff;outline-offset:2px}
 .err{color:#b80f02;font-size:16px;line-height:1.35;margin-top:10px}
@@ -52,33 +52,45 @@ button.go:disabled{opacity:.65;cursor:wait}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 [hidden]{display:none!important}
 @media(min-width:700px){main{padding-top:44px;padding-bottom:72px}}
+@media(min-width:960px){
+main{max-width:1360px;min-height:100vh;padding:32px clamp(32px,4vw,64px);display:grid;align-items:center}
+.w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.16fr);grid-template-rows:auto auto;column-gap:clamp(36px,4.5vw,72px)}
+.a{grid-area:1/1}.c{grid-area:2/1}.b{grid-area:1/2/3/3;align-self:center}
+.lead{font-size:clamp(19px,1.65vw,23px);line-height:1.35;letter-spacing:-.015em;margin-top:18px}
+.how{font-size:clamp(24px,2.1vw,30px);margin:0 0 16px}
+.video{border-radius:18px;box-shadow:0 18px 50px rgba(0,0,0,.16)}
+.play{width:14.9cqi;height:14.9cqi}
+.build{font-size:clamp(27px,2.45vw,35px);line-height:1.1;margin-top:clamp(24px,4vh,40px)}
+.offer{font-size:clamp(17px,1.4vw,20px);line-height:1.4;letter-spacing:-.01em;margin:10px 0 18px}
+.go{font-size:21px}
+}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 <main><div class="w">
+<section class="a">
 <h1><span>Скопируйте мой</span> <span class="r">ИИ-контент-завод</span></h1>
 <p class="lead">Я могу выпускать <b>20</b> видео для YouTube, <b>250</b> коротких видео, <b>60</b> каруселей и <b>100</b> статей в день, отправив одно сообщение своим ИИ-агентам.</p>
+</section>
+<section class="b">
 <h2 class="how">Вот как это работает.</h2>
 <button class="video" id="video" type="button" aria-label="Смотреть видео">
 <img src="assets/poster.jpg" alt="" width="836" height="460">
 <span class="play"><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M46 41.5v37c0 3 3 4.500 5.500 3L83 63c2.500-1.500 2.500-4.500 0-6L51.500 38.500c-2.500-1.500-5.500 0-5.500 3z" fill="#050505"/></svg></span>
-<span class="soon" id="soon" role="status" hidden>Видео скоро появится здесь. Оставьте почту ниже, чтобы получить курс.</span>
+<span class="soon" id="soon" role="status" hidden>Видео скоро появится здесь. План сборки уже можно забрать в Telegram.</span>
 </button>
+</section>
+<section class="c">
 <h2 class="build">Хотите собрать такую же систему?</h2>
-<p class="offer">Пришлю мои инструменты, промпты, шаблоны и инструкции по настройке в бесплатном 5-дневном курсе на почту.</p>
-<form id="form" novalidate>
-<input id="email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" maxlength="254" placeholder="Ваша почта" aria-label="Ваша почта" required>
-<div class="hp" aria-hidden="true"><input id="hp" name="contact_me_by_fax" type="text" tabindex="-1" autocomplete="off"></div>
-<button class="go" id="go" type="submit">Получить бесплатный курс →</button>
-<p class="err" id="err" role="alert" hidden></p>
-<p class="small">Отправляя адрес, вы соглашаетесь получать курс по почте и на хранение адреса для этой цели. Отписаться можно в любой момент.</p>
-</form>
-<div class="done" id="done" role="status" tabindex="-1" hidden><h3>Вы в списке.</h3><p>Адрес сохранён. Я заканчиваю курс и пришлю первый урок, как только он будет готов.</p></div>
+<p class="offer">Заберите бесплатный план сборки: 18 инструментов, 8 шагов запуска и шаблон первого навыка для ИИ.</p>
+<a class="go" id="go" href="https://t.me/zenin_andrey_bot?start=suqqs6l2">Забрать план в Telegram →</a>
+<p class="small">Откроется Telegram-бот. Он попросит подписаться на мой канал и пришлёт план.</p>
+</section>
 </div></main>
 <script>
 (()=>{
-const API="https://content-factory-leads.zeninandrey.workers.dev",PAGE="ru",VIDEO="",T={"bad": "Проверьте адрес почты.", "wait": "Сохраняю…", "fail": "Адрес не сохранился. Попробуйте ещё раз через минуту."};
+const API="https://content-factory-leads.zeninandrey.workers.dev",PAGE="ru",VIDEO="",T={};
 const $=i=>document.getElementById(i),q=new URLSearchParams(location.search);
 // ?me=1 — владелец: на этом устройстве визиты не считаются, адреса помечаются проверочными. ?me=0 — выключить.
 let me=false;try{if(q.has('me'))localStorage.me=q.get('me')==='0'?'':'1';me=!!localStorage.me}catch(e){me=q.has('me')&&q.get('me')!=='0'}
@@ -98,6 +110,7 @@ $('video').addEventListener('click',()=>{
  const box=document.createElement('div');box.className='video';box.append(v);$('video').replaceWith(box);v.play().catch(()=>{});
 });
 const fail=m=>{$('err').textContent=m;$('err').hidden=false};
+if(!$('form')){$('go').addEventListener('click',()=>hit('tg'));return}
 $('form').addEventListener('submit',async e=>{
  e.preventDefault();$('err').hidden=true;
  const email=$('email').value.trim();
