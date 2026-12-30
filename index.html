@@ -29,13 +29,18 @@ b{font-weight:800}
 .lead{font-size:5.75cqi;line-height:1.18;letter-spacing:-.025em;margin-top:4.2cqi;text-wrap:pretty}
 h2{font-weight:900;letter-spacing:-.045em;line-height:1.05}
 .how{font-size:7.2cqi;margin:6cqi 0 3.4cqi}
-.video{position:relative;display:block;width:100%;aspect-ratio:836/460;border-radius:2.4cqi;overflow:hidden;background:#111;border:0;padding:0;cursor:pointer}
-.video img,.video video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.video video{object-fit:contain;background:#000}
-.play{position:absolute;left:50%;top:50.9%;width:15cqi;height:15cqi;transform:translate(-50%,-50%);border-radius:50%;background:#fff;transition:transform .15s}
-.play svg{position:absolute;inset:0;width:100%;height:100%}
-.video:hover .play{transform:translate(-50%,-50%) scale(1.06)}
-.soon{position:absolute;inset:auto 0 0;padding:12px 14px;background:rgba(0,0,0,.86);color:#fff;font-size:15px;line-height:1.35;text-align:left}
+.video{position:relative;container-type:inline-size;aspect-ratio:16/9;overflow:hidden;background:#222;isolation:isolate}
+.tube,.tube iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.play{position:absolute;inset:0;z-index:1;width:100%;height:100%;border:0;padding:0;background:#222;color:#fff;cursor:pointer;transition:opacity .5s}
+.play video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.play .disc{position:absolute;left:50%;top:50%;width:12.85cqw;height:12.85cqw;transform:translate(-50%,-50%);transition:transform .15s,opacity .3s}
+.play:hover .disc{transform:translate(-50%,-50%) scale(1.06)}
+.play .quiet{position:absolute;right:3.4cqw;bottom:3.4cqw;width:max(20px,4.9cqw);aspect-ratio:42/35;filter:drop-shadow(0 1px 3px rgba(0,0,0,.6));transition:opacity .3s}
+.video.on .disc,.video.on .quiet{opacity:0}
+.video.live .play{opacity:0;pointer-events:none}
+.soon{position:absolute;z-index:2;inset:0 0 auto;padding:10px 14px;background:rgba(0,0,0,.88);color:#fff;font-size:15px;line-height:1.35;text-align:left}
+.soon a{color:#fff}
+.video{border-radius:2.4cqi}
 .build{font-size:10.2cqi;margin-top:6cqi}
 .offer{font-size:5.3cqi;line-height:1.16;letter-spacing:-.025em;margin:3.2cqi 0 4.6cqi;text-wrap:pretty}
 input[type=email]{display:block;width:100%;height:62px;padding:0 17px;border:1.5px solid #8b8d91;border-radius:10px;background:#fff;color:#050505;font:400 19px Inter,system-ui,sans-serif}
@@ -58,8 +63,7 @@ h1{font-size:5.7cqi;line-height:1.05;margin:0}
 h1 span{display:inline}
 .lead{font-size:clamp(21px,1.75vw,25px);line-height:1.36;letter-spacing:-.018em;max-width:800px;margin:16px auto 0;text-wrap:balance}
 .how{font-size:30px;margin:clamp(20px,3.4vh,36px) 0 16px}
-.video{width:clamp(620px,calc((100vh - 350px)*1.817),960px);margin:0 auto;border-radius:20px;box-shadow:0 20px 60px rgba(0,0,0,.18)}
-.play{width:15%;height:auto;aspect-ratio:1}
+.video{width:clamp(620px,calc((100vh - 350px)*1.778),960px);margin:0 auto;border-radius:20px;box-shadow:0 20px 60px rgba(0,0,0,.18)}
 .build{font-size:52px;margin-top:72px}
 .offer{font-size:23px;line-height:1.4;letter-spacing:-.015em;max-width:680px;margin:16px auto 28px;text-wrap:balance}
 form{display:grid;grid-template-columns:1fr auto;gap:0 12px;max-width:800px;margin:0 auto}
@@ -81,11 +85,15 @@ form .err,form .small{grid-column:1/-1}
 </section>
 <section class="b">
 <h2 class="how">Вот как это работает.</h2>
-<button class="video" id="video" type="button" aria-label="Смотреть видео">
-<img src="assets/poster.jpg" alt="" width="836" height="460">
-<span class="play"><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M46 41.5v37c0 3 3 4.500 5.500 3L83 63c2.500-1.500 2.500-4.500 0-6L51.500 38.500c-2.500-1.500-5.500 0-5.500 3z" fill="#050505"/></svg></span>
-<span class="soon" id="soon" role="status" hidden>Видео скоро появится здесь. План сборки уже можно забрать в Telegram.</span>
+<div class="video" id="video">
+<div class="tube" id="tube" inert><div id="yt"></div></div>
+<button class="play" id="play" type="button" aria-label="Смотреть видео">
+<video id="loop" src="assets/loop.mp4" poster="assets/loop.jpg" autoplay muted loop playsinline preload="auto" tabindex="-1" aria-hidden="true"></video>
+<svg class="disc" viewBox="0 0 110 110" aria-hidden="true"><circle cx="55" cy="55" r="55" fill="#fff"/><path d="M42 39v32c0 3.500 3 5 6 3.200L73.500 58c2.600-1.600 2.600-4.400 0-6L48 35.800C45 34 42 35.500 42 39z" fill="#050505"/></svg>
+<svg class="quiet" viewBox="0 0 42 35" fill="none" stroke="currentColor" stroke-width="3.400" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12v11h6l10 8.500V3.500L9 12zM28 12.500l10 10m0-10l-10 10"/></svg>
 </button>
+<p class="soon" id="soon" role="status" hidden></p>
+</div>
 </section>
 <section class="c">
 <h2 class="build">Хотите собрать такую же систему?</h2>
@@ -96,7 +104,7 @@ form .err,form .small{grid-column:1/-1}
 </div></main>
 <script>
 (()=>{
-const API="https://content-factory-leads.zeninandrey.workers.dev",PAGE="ru",VIDEO="",T={};
+const API="https://content-factory-leads.zeninandrey.workers.dev",PAGE="ru",VIDEO="cRRQTcXphEk",T={"soon": "Видео скоро появится здесь. План сборки уже можно забрать в Telegram.", "slow": "Видео долго загружается. В России YouTube часто открывается только через VPN.", "open": "Открыть на YouTube", "mute": "Нет звука? Включите его в плеере."};
 const $=i=>document.getElementById(i),q=new URLSearchParams(location.search);
 // ?me=1 — владелец: на этом устройстве визиты не считаются, адреса помечаются проверочными. ?me=0 — выключить.
 let me=false;try{if(q.has('me'))localStorage.me=q.get('me')==='0'?'':'1';me=!!localStorage.me}catch(e){me=q.has('me')&&q.get('me')!=='0'}
@@ -108,13 +116,38 @@ const post=(path,data,ms)=>{const c=new AbortController(),t=setTimeout(()=>c.abo
 const hit=kind=>{if(!me)post('/hit',{kind},15000).catch(()=>{})};
 const seen=()=>{if(document.visibilityState==='visible'){document.removeEventListener('visibilitychange',seen);hit('visit')}};
 document.addEventListener('visibilitychange',seen);seen();
-let played=false;
-$('video').addEventListener('click',()=>{
+// Поверх крутится короткий немой фрагмент, под ним YouTube без звука держит наготове первые секунды.
+// Нажатие: ролик с нуля и со звуком, фрагмент растворяется, когда ролик действительно пошёл.
+const box=$('video'),loop=$('loop'),WARM=8;
+let played=false,yt=null,ready=false,opened=false,timer=0;
+const note=(text,link)=>{const n=$('soon');n.textContent=text||'';if(link){const a=document.createElement('a');a.href='https://youtu.be/'+VIDEO;a.target='_blank';a.rel='noopener';a.textContent=link;n.append(' ',a)}n.hidden=!text};
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(loop&&calm){loop.removeAttribute('autoplay');loop.pause()}
+const playing=()=>ready&&yt.getPlayerState()===1;
+function loadYT(){if(loadYT.done||!VIDEO)return;loadYT.done=true;const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';s.onerror=()=>{s.remove();loadYT.done=false};document.head.append(s)}
+window.onYouTubeIframeAPIReady=()=>{yt=new YT.Player('yt',{width:'100%',height:'100%',videoId:VIDEO,
+ playerVars:{autoplay:1,mute:1,playsinline:1,controls:1,rel:0,hl:PAGE,origin:location.origin},
+ events:{onReady(){ready=true;opened?start():yt.playVideo()},onStateChange(e){if(e.data===0&&opened)finish()}}})};
+setInterval(()=>{if(!ready||opened)return;if(document.hidden){if(playing())yt.pauseVideo()}else if(yt.getPlayerState()===2)yt.playVideo();if(yt.getCurrentTime()>WARM)yt.seekTo(0,true)},500);
+function start(){yt.seekTo(0,true);yt.unMute();yt.setVolume(100);yt.playVideo();
+ const nocc=()=>{try{yt.unloadModule('captions')}catch(e){}};nocc();setTimeout(nocc,1200)}
+function finish(){opened=false;clearInterval(timer);yt.mute();yt.seekTo(0,true);yt.pauseVideo();note();box.classList.remove('on','live');$('tube').inert=true;$('play').inert=false;if(loop&&!calm)loop.play().catch(()=>{})}
+$('play').addEventListener('click',()=>{
  if(!played){played=true;hit('play')}
- if(!VIDEO){$('soon').hidden=false;return}
- const v=document.createElement('video');v.src=VIDEO;v.controls=true;v.playsInline=true;v.poster='assets/poster.jpg';
- const box=document.createElement('div');box.className='video';box.append(v);$('video').replaceWith(box);v.play().catch(()=>{});
+ if(!VIDEO){note(T.soon);return}
+ if(opened)return;opened=true;box.classList.add('on');
+ const t0=performance.now();clearInterval(timer);
+ timer=setInterval(()=>{const t=performance.now()-t0;
+  if(playing()&&t>600&&!box.classList.contains('live')){box.classList.add('live');$('tube').inert=false;$('play').inert=true;note();setTimeout(()=>{if(opened&&loop)loop.pause()},700)}
+  if(box.classList.contains('live')){
+   // Телефон мог не разрешить звук: подсказываем включить его в самом плеере.
+   if(!yt.isMuted()){note();if(t>4000)clearInterval(timer)}else if(t>2500)note(T.mute);
+   if(t>15000){note();clearInterval(timer)}}
+  else if(t>9000){clearInterval(timer);note(T.slow,T.open);opened=false;box.classList.remove('on')}
+ },100);
+ if(ready)start();else loadYT();
 });
+if(!loop||calm||loop.readyState>=3)loadYT();else{loop.addEventListener('canplay',loadYT,{once:true});setTimeout(loadYT,1500)}
 const fail=m=>{$('err').textContent=m;$('err').hidden=false};
 if(!$('form')){$('go').addEventListener('click',()=>hit('tg'));return}
 $('form').addEventListener('submit',async e=>{
